@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b79"><title>మన 3వ వార్డు</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#17243a;font-family:Arial,"Noto Sans Telugu",sans-serif}
+header{background:linear-gradient(135deg,#123b79,#1674d1);color:white;padding:26px 18px 22px;border-radius:0 0 24px 24px}
+h1{font-size:25px;margin:0 0 8px}header p{margin:0;font-size:16px}
+main{padding:16px;max-width:620px;margin:auto}.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #183c6812}
+label{display:block;font-weight:700;margin:13px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:10px;font:inherit;background:white}
+button{border:0;border-radius:12px;padding:14px 18px;background:#1266c3;color:white;font-weight:700;font-size:16px;width:100%;margin-top:16px}
+.note{font-size:13px;color:#66758a;line-height:1.5}.tabs{display:flex;gap:8px}.tabs button{margin:0;background:#e4edf8;color:#16467d}.tabs button.active{background:#1266c3;color:white}
+.hidden{display:none}.status{padding:10px;background:#fff7df;border-radius:10px;color:#755500}
+</style></head><body>
+<header><h1>మన 3వ వార్డు – తాతపూడి</h1><p>మీ సమస్య – మా బాధ్యత</p></header>
+<main>
+<div class="card">
+<div class="tabs"><button id="residentTab" class="active" onclick="show('resident')">సమస్య నమోదు</button><button id="adminTab" onclick="show('admin')">అడ్మిన్</button></div>
+</div>
+<section id="resident" class="card">
+<h2>మీ సమస్య తెలియజేయండి</h2>
+<form id="issueForm">
+<label>మీ పేరు</label><input id="name" required placeholder="మీ పేరు">
+<label>మీ ఫోన్ నంబర్</label><input id="phone" required type="tel" inputmode="numeric" placeholder="ఫోన్ నంబర్">
+<label>సమస్య రకం</label><select id="kind" required>
+<option value="">ఎంచుకోండి</option>
+<option>రోడ్ల సమస్య</option><option>డ్రైనేజీ సమస్య</option><option>తాగునీటి సమస్య</option>
+<option>చెత్త / పారిశుధ్య సమస్య</option><option>సంక్షేమ పథకాల సమస్య</option>
+<option>ఓటరు జాబితా / ఓటరు కార్డు సమస్య</option><option>ఇతర సమస్య</option>
+</select>
+<label>సమస్య వివరాలు</label><textarea id="details" rows="4" required placeholder="మీ సమస్యను తెలుగులో వివరించండి"></textarea>
+<button type="submit">సమస్య నమోదు చేయండి</button>
+</form>
+<p class="note">గమనిక: ఇది ప్రారంభ నమూనా మాత్రమే. సమర్పించిన వివరాలు ప్రస్తుతం ఈ ఫోన్‌లోనే తాత్కాలికంగా నిల్వ అవుతాయి; వార్డు సభ్యుడికి పంపే ఆన్‌లైన్ సేవ ఇంకా కనెక్ట్ కాలేదు.</p>
+<div id="msg" class="status hidden"></div>
+</section>
+<section id="admin" class="card hidden">
+<h2>అడ్మిన్ డాష్‌బోర్డ్</h2>
+<p class="note">అడ్మిన్ ఖాతా: sudhakar123koti@gmail.com</p>
+<div class="status">సురక్షిత Google/Firebase లాగిన్ ఇంకా కనెక్ట్ చేయలేదు. ఈ నమూనాలో అడ్మిన్ వివరాలు చూపడం లేదు.</div>
+<p class="note">నిజమైన అడ్మిన్ లాగిన్, ఆన్‌లైన్ ఫిర్యాదు జాబితా, స్టేటస్ మార్పులు మరియు నోటిఫికేషన్లకు సర్వర్ కనెక్షన్ అవసరం.</p>
+</section>
+</main>
+<script>
+function show(which){
+ document.getElementById('resident').classList.toggle('hidden',which!=='resident');
+ document.getElementById('admin').classList.toggle('hidden',which!=='admin');
+ document.getElementById('residentTab').classList.toggle('active',which==='resident');
+ document.getElementById('adminTab').classList.toggle('active',which==='admin');
+}
+document.getElementById('issueForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const item={name:name.value,phone:phone.value,kind:kind.value,details:details.value,created:new Date().toISOString()};
+ const rows=JSON.parse(localStorage.getItem('ward3_demo')||'[]');rows.push(item);
+ localStorage.setItem('ward3_demo',JSON.stringify(rows));
+ const m=document.getElementById('msg');m.textContent='నమూనా నమోదు పూర్తయింది. ఆన్‌లైన్ పంపకం ఇంకా కనెక్ట్ కాలేదు.';m.classList.remove('hidden');
+ e.target.reset();
+});
+</script></body></html>
